@@ -12,19 +12,20 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&amp;family=Mulish:wght@400;500;600;700&amp;display=swap">
   <style>
     :root {
-      --ink: #261b19;
-      --ink-soft: #5a4f49;
-      --paper: #fff4e3;
-      --card: #fff9ef;
-      --line: #dcd1c3;
-      --accent: #e0653d;
-      --accent-deep: #ac5033;
-      --accent-soft: #fbe0cc;
-      --accent-text: #8c442d;
-      --second: #efbf48;
+      --ink: #2b3430;
+      --ink-soft: #5b625c;
+      --paper: #f5f2e9;
+      --card: #f9f7f2;
+      --line: #d5d4cb;
+      --accent: #7b8e70;
+      --second: #cdb493;
+      --accent-soft: #e4e4d8;
+      --second-soft: #efe8db;
+      --accent-text: #576653;
+      --accent-deep: #65755e;
       --on-accent: #000000;
-      --on-second: #000000;
       --on-ink: #ffffff;
+      --on-ink-soft: #c5c4bd;
       --display: &#39;Josefin Sans&#39;, system-ui, -apple-system, &#39;Segoe UI&#39;, sans-serif;
       --body: &#39;Mulish&#39;, system-ui, -apple-system, &#39;Segoe UI&#39;, sans-serif;
     }
@@ -32,118 +33,127 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--accent);
-      color: var(--on-accent);
+      background: var(--paper);
+      color: var(--ink);
       font-family: var(--body);
       font-size: 17px;
-      line-height: 1.65;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
-    a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 4px; }
     .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
     .demo-bar { background: var(--ink); color: var(--on-ink); padding: 10px 20px; text-align: center; font-size: 13px; line-height: 1.5; }
-    .site-header { border-bottom: 3px solid currentColor; }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 26px; min-height: 80px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--display); font-size: 23px; line-height: 1.05; text-decoration: none; }
-    .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; background: var(--on-accent); color: var(--accent); font-family: var(--display); font-size: 24px; line-height: 1; transform: rotate(-4deg); }
+    .site-header { padding: 24px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-family: var(--display); font-size: 21px; line-height: 1.1; text-decoration: none; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--ink); border-radius: 50%; font-family: var(--display); font-size: 18px; }
     .nav-right { display: flex; align-items: center; gap: 26px; }
-    .nav-right a { font-size: 15px; font-weight: 700; text-decoration: none; }
-    .nav-right a:hover { text-decoration: underline; text-underline-offset: 5px; }
-    .nav-call { padding: 8px 15px; border: 2px solid currentColor; }
-    .nav-call:hover { background: var(--on-accent); color: var(--accent); text-decoration: none; }
-    .hero { padding: 64px 0 82px; overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(25px, 4vw, 60px); align-items: end; }
-    .kicker { display: inline-block; margin: 0 0 22px; padding: 5px 11px; background: var(--on-accent); color: var(--accent); font-size: 14px; font-weight: 700; line-height: 1.5; }
-    h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: -.035em; }
-    h1 { font-size: clamp(4rem, 10.5vw, 9.8rem); line-height: .84; max-width: 10ch; }
-    .tagline { margin: 30px 0 0; max-width: 45ch; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.55; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 11px 23px; border: 2px solid transparent; text-decoration: none; font-size: 15px; line-height: 1.2; font-weight: 700; border-radius: 0; }
-    .btn-inverse { background: var(--on-accent); color: var(--accent); border-color: var(--on-accent); }
-    .btn-inverse:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-    .btn-ghost { border-color: currentColor; color: currentColor; }
-    .btn-ghost:hover { background: var(--on-accent); color: var(--accent); border-color: var(--on-accent); }
-    .hero-note { margin: 24px 0 0; font-size: 14px; }
-    .seal {
-      display: grid;
-      place-items: center;
-      width: clamp(170px, 20vw, 276px);
-      aspect-ratio: 1;
-      background: var(--second);
-      color: var(--on-second);
-      border: 3px solid var(--on-accent);
-      border-radius: 50%;
-      box-shadow: 9px 9px 0 var(--on-accent);
-      font-family: var(--display);
-      font-size: clamp(88px, 12vw, 160px);
-      line-height: 1;
-      transform: rotate(-7deg);
-      margin: 0 12px 12px 0;
+    .nav-right a { font-size: 14px; font-weight: 600; text-decoration: none; }
+    .nav-right a:hover { color: var(--accent-text); }
+    .nav-call { padding-bottom: 2px; border-bottom: 1px solid currentColor; }
+    .hero { padding: 30px 0 0; }
+    .hero-grid { display: grid; grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr); gap: clamp(44px, 8vw, 110px); align-items: center; }
+    .plate {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      max-width: 430px;
+      width: 100%;
+      padding: clamp(62px, 14vw, 90px) 36px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: var(--accent);
+      color: var(--on-accent);
+      border-radius: 50% 50% 2px 2px / 31% 31% 2px 2px;
     }
-    .hero-bottom { display: flex; flex-wrap: wrap; gap: 20px 44px; margin-top: 56px; padding-top: 22px; border-top: 2px solid currentColor; }
-    .hero-fact strong { display: block; font-family: var(--display); font-size: 22px; line-height: 1.15; }
-    .hero-fact span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; }
-    section { padding: 94px 0; }
-    .services { background: var(--paper); color: var(--ink); }
-    .section-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .65fr); gap: 42px; align-items: end; margin-bottom: 40px; }
-    .kicker-dark { display: block; margin: 0 0 16px; color: var(--accent-text); font-size: 15px; font-weight: 700; }
-    h2 { font-size: clamp(2.6rem, 5vw, 4.9rem); line-height: .95; max-width: 14ch; }
+    .plate::before, .plate::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid currentColor; opacity: .22; pointer-events: none; }
+    .plate::before { width: 78%; aspect-ratio: 1; right: -24%; bottom: -10%; }
+    .plate::after { width: 42%; aspect-ratio: 1; left: -18%; top: 26%; }
+    .plate-top { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 16px; font-size: 13px; font-weight: 600; }
+    .plate-mark { position: relative; z-index: 1; align-self: center; font-family: var(--display); font-size: clamp(150px, 20vw, 235px); line-height: .7; }
+    .plate-name { position: relative; z-index: 1; font-family: var(--display); font-size: 22px; line-height: 1.15; max-width: 15ch; }
+    .kicker { margin: 0 0 20px; color: var(--accent-text); font-size: 15px; font-weight: 700; }
+    h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: -.025em; }
+    h1 { font-size: clamp(3.1rem, 6.1vw, 5.9rem); line-height: .98; max-width: 11ch; }
+    .tagline { margin: 28px 0 0; max-width: 46ch; color: var(--ink-soft); font-size: clamp(1.08rem, 1.4vw, 1.24rem); line-height: 1.65; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 34px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 22px; text-decoration: none; font-size: 15px; font-weight: 700; line-height: 1.2; border: 1px solid transparent; }
+    .btn-dark { background: var(--ink); color: var(--paper); }
+    .btn-dark:hover { background: var(--accent-deep); }
+    .btn-text { padding: 8px 0; border-bottom: 1px solid var(--ink); min-height: 0; }
+    .btn-text:hover { color: var(--accent-text); border-color: var(--accent); }
+    .hero-note { margin: 26px 0 0; color: var(--ink-soft); font-size: 14px; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin-top: 78px; padding: 26px 0 30px; border-top: 1px solid var(--line); }
+    .fact strong { display: block; font-family: var(--display); font-size: 24px; line-height: 1.15; letter-spacing: -.01em; }
+    .fact span { display: block; margin-top: 6px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.55; }
+    section { padding: 102px 0; }
+    .services { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: minmax(0, .95fr) minmax(260px, .65fr); gap: 48px; align-items: end; margin-bottom: 46px; }
+    .section-head .kicker { margin-bottom: 14px; }
+    h2 { font-size: clamp(2.5rem, 4.3vw, 4.2rem); line-height: 1.02; max-width: 15ch; }
     .section-head > p { margin: 0 0 6px; max-width: 40ch; color: var(--ink-soft); }
-    .service-list { border-top: 3px solid var(--ink); }
-    .service-item { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 36px; align-items: center; padding: 29px 0; border-bottom: 2px solid var(--ink); }
-    .service-item h3 { font-size: clamp(2rem, 4.5vw, 4.2rem); line-height: .94; }
-    .service-item p { margin: 0; max-width: 43ch; color: var(--ink-soft); }
-    .story { background: var(--second); color: var(--on-second); }
-    .story-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 7vw, 90px); }
-    .story .kicker-dark { color: inherit; }
-    .story-copy > p { margin: 0 0 18px; max-width: 56ch; }
-    .story-copy > p:first-child { font-size: 20px; line-height: 1.55; }
-    .checks { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 11px; }
-    .checks li { display: flex; align-items: flex-start; gap: 11px; font-size: 15px; font-weight: 600; }
-    .checks li::before { content: ""; flex: 0 0 9px; width: 9px; height: 9px; margin-top: .55em; background: currentColor; }
-    .cta { padding: 0; background: var(--ink); color: var(--paper); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
-    .cta-inner { display: flex; justify-content: space-between; align-items: flex-end; gap: 38px; padding: 68px 0; }
-    .cta h2 { max-width: 14ch; }
-    .cta p { margin: 18px 0 0; max-width: 48ch; opacity: .84; }
-    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; flex-shrink: 0; }
-    .btn-accent { background: var(--accent); color: var(--on-accent); }
-    .btn-accent:hover { background: var(--second); color: var(--on-second); }
-    .btn-paper-line { border-color: var(--paper); color: var(--paper); }
-    .btn-paper-line:hover { background: var(--paper); color: var(--ink); }
-    .contact { background: var(--paper); color: var(--ink); }
-    .contact-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 7vw, 90px); align-items: start; }
-    .contact h2 { max-width: 9ch; }
-    .contact-copy { margin: 24px 0 0; max-width: 38ch; color: var(--ink-soft); }
-    .contact-panel { padding: clamp(24px, 3.5vw, 38px); border: 3px solid var(--ink); background: var(--card); }
-    .contact-row { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 18px; align-items: baseline; padding: 17px 0; border-top: 2px solid var(--ink); }
-    .contact-row:first-child { border-top: 0; padding-top: 0; }
-    .contact-row span { color: var(--ink-soft); font-size: 14px; font-weight: 700; }
+    .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(34px, 6vw, 80px); }
+    .service { padding: 30px 0 32px; border-top: 1px solid var(--line); }
+    .service h3 { font-size: clamp(1.75rem, 2.6vw, 2.35rem); line-height: 1.1; }
+    .service p { margin: 12px 0 0; max-width: 46ch; color: var(--ink-soft); }
+    .story { text-align: center; }
+    .story-inner { max-width: 820px; margin: 0 auto; }
+    .story .kicker { margin-bottom: 18px; }
+    .story h2 { margin: 0 auto; max-width: 17ch; }
+    .story-lead { margin: 30px auto 0; max-width: 54ch; color: var(--ink); font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.6; }
+    .story-copy { margin: 16px auto 0; max-width: 60ch; color: var(--ink-soft); }
+    .checks { list-style: none; margin: 30px auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; }
+    .checks li { display: inline-flex; align-items: flex-start; gap: 10px; font-size: 14.5px; font-weight: 600; text-align: left; }
+    .checks li::before { content: ""; flex: 0 0 8px; width: 8px; height: 8px; margin-top: .62em; background: var(--accent); border-radius: 50%; }
+    .cta { padding-top: 0; }
+    .cta-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 38px;
+      padding: clamp(30px, 4.5vw, 50px);
+      background: var(--second-soft);
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+    .cta-band h2 { font-size: clamp(2.1rem, 3.6vw, 3.4rem); max-width: 15ch; }
+    .cta-band p { margin: 14px 0 0; max-width: 50ch; color: var(--ink-soft); }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-outline { border-color: var(--ink); color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--paper); }
+    .contact { padding-top: 86px; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(44px, 8vw, 110px); align-items: start; }
+    .contact h2 { font-size: clamp(3rem, 5.4vw, 5.2rem); max-width: 8ch; }
+    .contact-copy { margin: 26px 0 0; max-width: 38ch; color: var(--ink-soft); }
+    .contact-details { padding-top: 8px; }
+    .contact-row { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
+    .contact-row span { color: var(--ink-soft); font-size: 14px; font-weight: 600; }
     .contact-row a, .contact-row strong { font-size: 18px; text-decoration: none; overflow-wrap: anywhere; }
-    .contact-row a:hover { color: var(--accent-text); }
-    .contact-panel .checks { color: var(--ink); }
-    .contact-panel .checks li::before { background: var(--accent); }
-    .contact-panel .actions { margin-top: 26px; padding-top: 24px; border-top: 2px solid var(--ink); }
-    .contact-panel .btn-dark { background: var(--ink); color: var(--paper); }
-    .contact-panel .btn-dark:hover { background: var(--accent); color: var(--on-accent); }
-    footer { background: var(--ink); color: var(--on-ink); padding: 25px 0 29px; font-size: 14px; border-top: 3px solid var(--accent); }
+    .contact-row a { border-bottom: 1px solid var(--line); }
+    .contact-row a:hover { color: var(--accent-text); border-color: var(--accent); }
+    .contact-details .actions { margin-top: 28px; }
+    footer { background: var(--ink); color: var(--on-ink-soft); padding: 26px 0 30px; font-size: 14px; }
     .footer-row { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
     @media (max-width: 900px) {
-      .hero-grid, .story-grid, .contact-grid { grid-template-columns: 1fr; gap: 38px; }
-      .seal { width: 170px; justify-self: start; margin: 8px 0 8px 8px; }
+      .hero-grid, .contact-grid { grid-template-columns: 1fr; gap: 42px; }
+      .plate { max-width: 360px; }
       .section-head { grid-template-columns: 1fr; gap: 18px; }
-      .cta-inner { flex-direction: column; align-items: flex-start; }
+      .facts { grid-template-columns: 1fr; gap: 20px; }
+      .cta-band { grid-template-columns: 1fr; }
     }
     @media (max-width: 620px) {
       .wrap { width: min(100% - 32px, 1180px); }
       section { padding: 68px 0; }
       .nav-right a:not(.nav-call) { display: none; }
       .nav-right { gap: 0; }
-      .hero { padding: 46px 0 62px; }
-      .hero-grid { gap: 28px; }
-      .seal { width: 138px; font-size: 76px; box-shadow: 6px 6px 0 var(--on-accent); }
-      .service-item { grid-template-columns: 1fr; gap: 10px; }
+      .hero { padding-top: 20px; }
+      .plate { max-width: 300px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .checks { display: grid; justify-content: start; max-width: 320px; }
       .btn { width: 100%; }
+      .btn-text { width: auto; }
       .actions, .cta-actions { width: 100%; }
       .contact-row { grid-template-columns: 1fr; gap: 2px; }
     }
@@ -174,49 +184,53 @@
   <main id="top">
     <section class="hero">
       <div class="wrap hero-grid">
+        <aside class="plate" aria-label="solmint">
+          <div class="plate-top"><span>Local services</span><span>مدينة الأندلس</span></div>
+          <span class="plate-mark" aria-hidden="true">S</span>
+          <span class="plate-name">solmint</span>
+        </aside>
         <div>
           <p class="kicker">Local services in مدينة الأندلس</p>
           <h1>Local help, done properly.</h1>
           <p class="tagline">A neighborhood business that answers questions, shows up on time, and stands behind the work.</p>
           <div class="actions">
             
-            <a class="btn btn-ghost" href="mailto:thomacyshody@gmail.com">Send an email</a>
+            <a class="btn btn-text" href="mailto:thomacyshody@gmail.com">Send an email</a>
           </div>
           <p class="hero-note">Serving مدينة الأندلس and nearby communities.</p>
         </div>
-        <div class="seal" aria-hidden="true">S</div>
       </div>
-      <div class="wrap hero-bottom">
-        <div class="hero-fact"><strong>Local and accountable</strong><span>Based in مدينة الأندلس and known by the people we serve.</span></div>
-        <div class="hero-fact"><strong>Straight answers</strong><span>A real person who explains the options without jargon.</span></div>
-        <div class="hero-fact"><strong>Clear next steps</strong><span>Scope, timing, and cost understood before anything begins.</span></div>
+      <div class="wrap facts">
+        <div class="fact"><strong>Local and accountable</strong><span>Based in مدينة الأندلس and known by the people we serve.</span></div>
+        <div class="fact"><strong>Straight answers</strong><span>A real person who explains the options without jargon.</span></div>
+        <div class="fact"><strong>Clear next steps</strong><span>Scope, timing, and cost understood before anything begins.</span></div>
       </div>
     </section>
 
     <section id="services" class="services">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="kicker-dark">Services</p><h2></h2></div>
+          <div><p class="kicker">Services</p><h2></h2></div>
           <p>Focused help for مدينة الأندلس customers. Every job starts with a clear conversation and a straightforward quote.</p>
         </div>
-        <div class="service-list">
+        <div class="service-grid">
           
-          <article class="service-item">
+          <article class="service">
             <h3>Personal consultations</h3>
             <p>Talk through what you need and find the right option.</p>
           </article>
           
-          <article class="service-item">
+          <article class="service">
             <h3>Service &amp; support</h3>
             <p>Friendly, local help with clear next steps.</p>
           </article>
           
-          <article class="service-item">
+          <article class="service">
             <h3>Custom projects</h3>
             <p>Tailored work planned around your property or business.</p>
           </article>
           
-          <article class="service-item">
+          <article class="service">
             <h3>Get in touch</h3>
             <p>Call or email to ask questions and request a quote.</p>
           </article>
@@ -226,26 +240,27 @@
     </section>
 
     <section id="about" class="story">
-      <div class="wrap story-grid">
-        <div><p class="kicker-dark">About solmint</p><h2>Small enough to care. Skilled enough to deliver.</h2></div>
-        <div class="story-copy">
-          <p>solmint is a local local services business based in مدينة الأندلس.</p>
-          <p>No call centers or runaround, just direct answers from the people doing the work. Tell us what you need and we will map out a clear next step.</p>
-          <ul class="checks">
-            <li>Reach a real person by phone or email</li>
-            <li>Clear scope and pricing before work starts</li>
-            <li>Serving مدينة الأندلس</li>
-          </ul>
-        </div>
+      <div class="wrap story-inner">
+        <p class="kicker">About solmint</p>
+        <h2>Small enough to care. Skilled enough to deliver.</h2>
+        <p class="story-lead">solmint is a local local services business based in مدينة الأندلس.</p>
+        <p class="story-copy">No call centers or runaround, just direct answers from the people doing the work. Tell us what you need and we will map out a clear next step.</p>
+        <ul class="checks">
+          <li>Reach a real person by phone or email</li>
+          <li>Clear scope and pricing before work starts</li>
+          <li>Serving مدينة الأندلس</li>
+        </ul>
       </div>
     </section>
 
     <section class="cta">
-      <div class="wrap cta-inner">
-        <div><h2>Have something in mind?</h2><p>Send a few details or call. We will tell you what is possible and what it takes.</p></div>
-        <div class="cta-actions">
-          
-          <a class="btn btn-paper-line" href="mailto:thomacyshody@gmail.com">Email solmint</a>
+      <div class="wrap">
+        <div class="cta-band">
+          <div><h2>Have something in mind?</h2><p>Send a few details or call. We will tell you what is possible and what it takes.</p></div>
+          <div class="cta-actions">
+            
+            <a class="btn btn-outline" href="mailto:thomacyshody@gmail.com">Email solmint</a>
+          </div>
         </div>
       </div>
     </section>
@@ -253,22 +268,18 @@
     <section id="contact" class="contact">
       <div class="wrap contact-grid">
         <div>
-          <p class="kicker-dark">Contact</p>
-          <h2>Let us make a plan.</h2>
-          <p class="contact-copy">Reach out with a few details and solmint will let you know the next steps.</p>
+          <p class="kicker">Contact</p>
+          <h2>Let us talk.</h2>
+          <p class="contact-copy">Reach out with a few details and solmint will let you know the next steps. No pressure and no obligation.</p>
         </div>
-        <div class="contact-panel">
+        <div class="contact-details">
           
           <div class="contact-row"><span>Email</span><a href="mailto:thomacyshody@gmail.com">thomacyshody@gmail.com</a></div>
           <div class="contact-row"><span>Address</span><strong>٥شارع عيد مساك</strong></div>
           
-          <ul class="checks">
-            <li>A quick conversation about what you need</li>
-            <li>A clear quote and timeline</li>
-            <li>No pressure and no obligation</li>
-          </ul>
           <div class="actions">
             <a class="btn btn-dark" href="mailto:thomacyshody@gmail.com">Send an email</a>
+            <a class="btn btn-text" href="#services">See services</a>
           </div>
         </div>
       </div>
