@@ -4,307 +4,238 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>solmint in مدينة الأندلس</title>
-  <meta name="description" content="solmint is a local business serving مدينة الأندلس. Get in touch to learn more and request a quote.">
+  <meta name="description" content="solmint provides local services in مدينة الأندلس. Call or email to ask about availability and request a quote.">
   <meta name="robots" content="noindex, nofollow">
   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&amp;family=Mulish:wght@400;500;600;700&amp;display=swap">
   <style>
     :root {
-      --ink: #172430;
-      --ink-soft: #556270;
-      --paper: #f5f7f8;
-      --card: #ffffff;
-      --accent: #2c5f88;
-      --accent-deep: #1d4261;
-      --accent-soft: #d5e3ef;
-      --line: #dbe2e8;
-      --radius: 22px;
-      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --ink: #1d2a35;
+      --ink-soft: #515a5f;
+      --paper: #f5f0e5;
+      --card: #f9f6f0;
+      --line: #d2d0c9;
+      --accent: #4d738b;
+      --accent-deep: #405f73;
+      --accent-soft: #ddded8;
+      --accent-text: #375264;
+      --second: #d0b48a;
+      --second-soft: #efe6d6;
+      --on-accent: #ffffff;
+      --on-ink: #ffffff;
+      --display: &#39;Josefin Sans&#39;, system-ui, -apple-system, &#39;Segoe UI&#39;, sans-serif;
+      --body: &#39;Mulish&#39;, system-ui, -apple-system, &#39;Segoe UI&#39;, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      color: var(--ink);
       background: var(--paper);
-      font-family: var(--sans);
+      color: var(--ink);
+      font-family: var(--body);
       font-size: 17px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 3px; }
+    img { max-width: 100%; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
     .demo-bar {
-      background: #14201d;
-      color: #f4f1e8;
-      font-size: 13px;
-      letter-spacing: .02em;
+      background: var(--ink);
+      color: var(--on-ink);
       padding: 10px 20px;
       text-align: center;
+      font-size: 13px;
+      line-height: 1.5;
     }
-    .demo-bar strong { color: #fff; }
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--paper) 92%, transparent);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 16px 0;
-    }
+    .demo-bar strong { font-weight: 700; }
+    .site-header { padding: 22px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      font-weight: 700;
-      letter-spacing: -.01em;
+      font-family: var(--display);
+      font-size: 22px;
+      line-height: 1.1;
     }
     .brand-mark {
       display: grid;
       place-items: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 38px;
+      height: 38px;
       background: var(--accent);
-      color: #fff;
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 700;
-      box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 30%, transparent);
+      color: var(--on-accent);
+      font-family: var(--display);
+      font-size: 21px;
+      border-radius: 50%;
     }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-links a { text-decoration: none; font-size: 15px; font-weight: 600; color: var(--ink-soft); }
-    .nav-links a:hover { color: var(--accent-deep); }
+    .nav-right { display: flex; align-items: center; gap: 28px; }
+    .nav-right a { text-decoration: none; font-size: 15px; font-weight: 600; }
+    .nav-right a:hover { color: var(--accent-text); }
+    .nav-call { border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+    .hero { padding: 42px 0 0; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr);
+      gap: clamp(40px, 7vw, 96px);
+      align-items: end;
+    }
+    .kicker { margin: 0 0 20px; color: var(--accent-text); font-size: 15px; font-weight: 700; }
+    h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: -.03em; }
+    h1 { font-size: clamp(3.4rem, 7.8vw, 7.2rem); line-height: .93; max-width: 11ch; }
+    .tagline { margin: 28px 0 0; max-width: 46ch; color: var(--ink-soft); font-size: clamp(1.08rem, 1.6vw, 1.3rem); line-height: 1.55; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 34px; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
       min-height: 50px;
-      padding: 0 23px;
-      border-radius: 999px;
+      padding: 11px 24px;
       text-decoration: none;
       font-weight: 700;
       font-size: 15px;
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      line-height: 1.2;
+      border: 1.5px solid transparent;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 12px 26px color-mix(in srgb, var(--accent) 32%, transparent);
-    }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
     .btn-primary:hover { background: var(--accent-deep); }
-    .btn-ghost {
-      border: 1.5px solid var(--ink);
-      color: var(--ink);
-    }
-    .btn-light { background: #fff; color: var(--ink); }
-    .btn-outline-light { border: 1.5px solid rgba(255,255,255,.55); color: #fff; }
-    .hero { padding: 76px 0 58px; position: relative; overflow: hidden; }
-    .hero::before {
-      content: "";
-      position: absolute;
-      right: -140px;
-      top: -110px;
-      width: 520px;
-      height: 520px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, var(--accent-soft), transparent 68%);
-      pointer-events: none;
-    }
-    .hero-grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
-      gap: 64px;
-      align-items: center;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 22px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--accent-deep);
-    }
-    .eyebrow::before {
-      content: "";
-      width: 26px;
-      height: 2px;
-      background: var(--accent);
-    }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.025em; line-height: 1.08; margin: 0; }
-    h1 { font-size: clamp(44px, 6.3vw, 82px); }
-    h1 em { font-style: italic; color: var(--accent-deep); }
-    .lede { margin: 26px 0 0; max-width: 590px; font-size: 19px; color: var(--ink-soft); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-    .hero-note { margin: 22px 0 0; font-size: 14px; color: var(--ink-soft); }
-    .visual {
+    .btn-quiet { border-color: var(--ink); color: var(--ink); }
+    .btn-quiet:hover { background: var(--ink); color: var(--paper); }
+    .hero-note { margin: 24px 0 0; color: var(--ink-soft); font-size: 14px; }
+    .contact-plate {
       position: relative;
       min-height: 420px;
-      border-radius: 32px;
       padding: 30px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 82% 12%, rgba(255,255,255,.22), transparent 28%),
-        linear-gradient(145deg, var(--accent-deep), var(--ink));
-      color: #fff;
-      box-shadow: 0 34px 70px color-mix(in srgb, var(--ink) 25%, transparent);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
+      background: var(--accent);
+      color: var(--on-accent);
+      border-radius: 2px 96px 2px 2px;
     }
-    .visual::after {
-      content: "";
+    .plate-mark {
       position: absolute;
-      width: 260px;
-      height: 260px;
-      right: -80px;
-      bottom: -100px;
-      border: 46px solid rgba(255,255,255,.08);
-      border-radius: 50%;
+      right: -18px;
+      bottom: -76px;
+      font-family: var(--display);
+      font-size: 270px;
+      line-height: .8;
+      opacity: .14;
+      pointer-events: none;
     }
-    .visual-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
-    .visual-label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .74; font-weight: 700; }
-    .visual-title { font-family: var(--serif); font-size: 31px; line-height: 1.15; margin-top: 10px; max-width: 300px; }
-    .visual-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid rgba(255,255,255,.28);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .visual-list { position: relative; z-index: 1; list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 10px; }
-    .visual-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      align-items: baseline;
-      padding: 13px 0;
-      border-top: 1px solid rgba(255,255,255,.18);
-      font-size: 15px;
-    }
-    .visual-list span:first-child { opacity: .72; }
-    .visual-list span:last-child { font-weight: 700; text-align: right; }
-    .facts {
+    .plate-top, .plate-bottom { position: relative; z-index: 1; }
+    .plate-top { display: flex; justify-content: space-between; gap: 18px; font-size: 13px; font-weight: 700; }
+    .plate-bottom { display: grid; gap: 7px; }
+    .plate-label { margin: 0 0 10px; font-family: var(--display); font-size: 34px; line-height: 1.08; }
+    .plate-bottom a, .plate-bottom span { text-decoration: none; font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
+    .plate-bottom a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .promises {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      margin-top: 66px;
-      background: var(--line);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
+      gap: 28px;
+      margin-top: 72px;
+      padding: 24px 0 26px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--line);
     }
-    .fact { background: var(--card); padding: 26px 28px; }
-    .fact strong { display: block; font-family: var(--serif); font-size: 23px; letter-spacing: -.02em; }
-    .fact span { display: block; margin-top: 4px; font-size: 14px; color: var(--ink-soft); }
-    section { padding: 84px 0; }
-    .section-alt { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 42px; }
-    .section-head h2 { font-size: clamp(34px, 4.3vw, 56px); max-width: 660px; }
-    .section-head p { max-width: 400px; margin: 0; color: var(--ink-soft); }
-    .kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-deep); font-weight: 800; margin: 0 0 12px; }
-    .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .service {
-      position: relative;
-      padding: 30px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
+    .promise strong { display: block; font-family: var(--display); font-size: 22px; line-height: 1.2; }
+    .promise span { display: block; margin-top: 6px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.5; }
+    section { padding: 92px 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(260px, .6fr);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 42px;
     }
-    .service-num { display: block; font-family: var(--serif); font-size: 15px; color: var(--accent-deep); margin-bottom: 42px; }
-    .service h3 { font-size: 28px; margin-bottom: 10px; }
-    .service p { margin: 0; color: var(--ink-soft); font-size: 15.5px; max-width: 430px; }
-    .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: start; }
-    .split h2 { font-size: clamp(34px, 4.3vw, 56px); }
-    .split-body p { margin: 0 0 18px; color: var(--ink-soft); }
-    .split-body p:first-child { font-size: 20px; color: var(--ink); }
-    .checks { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
-    .checks li { display: flex; align-items: flex-start; gap: 11px; font-weight: 600; font-size: 15px; }
+    .section-head .kicker { margin-bottom: 14px; }
+    h2 { font-size: clamp(2.4rem, 4.4vw, 4.2rem); line-height: 1; max-width: 15ch; }
+    .section-head > p { margin: 0 0 6px; color: var(--ink-soft); max-width: 40ch; }
+    .services { padding-top: 82px; }
+    .service-index { border-top: 2px solid var(--ink); }
+    .service-row {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 36px;
+      align-items: baseline;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .service-row h3 { font-size: clamp(1.65rem, 2.8vw, 2.55rem); line-height: 1.08; }
+    .service-row p { margin: 0; color: var(--ink-soft); max-width: 54ch; }
+    .story { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .story-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(40px, 8vw, 100px); }
+    .story-copy > p { margin: 0 0 18px; color: var(--ink-soft); max-width: 58ch; }
+    .story-copy > p:first-child { color: var(--ink); font-size: 20px; line-height: 1.55; }
+    .checks { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 11px; }
+    .checks li { display: flex; gap: 11px; align-items: flex-start; font-weight: 600; font-size: 15px; }
     .checks li::before {
       content: "";
-      flex: 0 0 20px;
-      width: 20px;
-      height: 20px;
-      margin-top: 3px;
+      flex: 0 0 9px;
+      width: 9px;
+      height: 9px;
+      margin-top: .55em;
+      background: var(--accent);
       border-radius: 50%;
-      background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.3l2.8 2.8 6.2-6.4' fill='none' stroke='%231d4261' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;
     }
+    .cta { padding: 0 0 92px; }
     .cta-band {
-      background: var(--ink);
-      color: #fff;
-      border-radius: 32px;
-      padding: 52px 56px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 36px;
-      position: relative;
-      overflow: hidden;
-    }
-    .cta-band::after {
-      content: "";
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      right: -80px;
-      top: -140px;
-      border-radius: 50%;
+      align-items: flex-end;
+      gap: 40px;
+      padding: clamp(34px, 5vw, 58px);
       background: var(--accent);
-      opacity: .23;
+      color: var(--on-accent);
+      border-radius: 2px 96px 2px 2px;
     }
-    .cta-band h2 { position: relative; z-index: 1; font-size: clamp(32px, 4vw, 50px); max-width: 620px; }
-    .cta-band p { position: relative; z-index: 1; margin: 12px 0 0; color: rgba(255,255,255,.7); max-width: 560px; }
-    .cta-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 12px; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .contact-card { padding: 34px; border: 1px solid var(--line); background: var(--card); border-radius: var(--radius); }
-    .contact-card h3 { font-size: 28px; margin-bottom: 16px; }
-    .contact-row { display: grid; gap: 3px; padding: 14px 0; border-top: 1px solid var(--line); }
-    .contact-row:first-of-type { border-top: 0; padding-top: 0; }
-    .contact-row span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
-    .contact-row strong, .contact-row a { font-size: 18px; text-decoration: none; word-break: break-word; }
-    .contact-row a:hover { color: var(--accent-deep); }
-    footer { border-top: 1px solid var(--line); padding: 28px 0 36px; font-size: 14px; color: var(--ink-soft); }
+    .cta-band h2 { max-width: 15ch; }
+    .cta-band p { margin: 18px 0 0; max-width: 48ch; opacity: .9; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; flex-shrink: 0; }
+    .btn-ink { background: var(--ink); color: var(--paper); }
+    .btn-ink:hover { background: var(--ink-soft); }
+    .btn-outline { border-color: currentColor; color: currentColor; }
+    .btn-outline:hover { background: var(--on-accent); color: var(--accent); }
+    .contact { padding-top: 82px; background: var(--card); border-top: 1px solid var(--line); }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(36px, 7vw, 86px); }
+    .contact-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 18px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
+    .contact-row span { color: var(--ink-soft); font-size: 14px; font-weight: 700; }
+    .contact-row a, .contact-row strong { font-size: 18px; text-decoration: none; overflow-wrap: anywhere; }
+    .contact-row a:hover { color: var(--accent-text); }
+    .contact-aside { padding-left: 32px; border-left: 1px solid var(--line); }
+    .contact-aside h3 { font-size: 30px; line-height: 1.1; margin-bottom: 4px; }
+    .contact-aside .actions { margin-top: 28px; }
+    footer { background: var(--ink); color: var(--on-ink); padding: 26px 0; font-size: 14px; }
     .footer-row { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
     @media (max-width: 880px) {
-      .hero-grid, .split { grid-template-columns: 1fr; gap: 38px; }
-      .visual { min-height: 350px; }
-      .section-head { display: block; }
-      .section-head p { margin-top: 14px; }
-      .nav-links { display: none; }
-      .facts { grid-template-columns: 1fr; }
-      .cta-band { padding: 40px 30px; flex-direction: column; align-items: flex-start; }
+      .hero-grid, .story-grid, .contact-grid { grid-template-columns: 1fr; gap: 38px; }
+      .contact-plate { min-height: 300px; }
+      .section-head { grid-template-columns: 1fr; gap: 18px; }
+      .promises { grid-template-columns: 1fr; gap: 20px; }
+      .cta-band { flex-direction: column; align-items: flex-start; }
+      .contact-aside { padding-left: 0; border-left: 0; padding-top: 28px; border-top: 1px solid var(--line); }
     }
     @media (max-width: 620px) {
-      .wrap { width: min(100% - 28px, 1120px); }
-      .hero { padding-top: 48px; }
-      .service-grid, .contact-grid { grid-template-columns: 1fr; }
-      .service-num { margin-bottom: 26px; }
-      section { padding: 62px 0; }
+      .wrap { width: min(100% - 32px, 1180px); }
+      section { padding: 68px 0; }
+      .nav-right a:not(.nav-call) { display: none; }
+      .nav-right { gap: 0; }
+      .hero { padding-top: 28px; }
+      .service-row { grid-template-columns: 1fr; gap: 10px; }
       .btn { width: 100%; }
-      .hero-actions, .cta-actions { width: 100%; }
-      .brand-mark { width: 38px; height: 38px; }
+      .actions, .cta-actions { width: 100%; }
+      .contact-row { grid-template-columns: 1fr; gap: 2px; }
+      .cta-band { border-radius: 2px 56px 2px 2px; }
+      .contact-plate { border-radius: 2px 64px 2px 2px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn { transition: none; }
     }
   </style>
 </head>
@@ -315,97 +246,73 @@
   <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="solmint home">
-        <span class="brand-mark">S</span>
+        <span class="brand-mark" aria-hidden="true">S</span>
         <span>solmint</span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
+      <div class="nav-right">
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
         
-        <a class="btn btn-primary" href="mailto:thomacyshody@gmail.com">Email us</a>
-        
-      </nav>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div>
-            <p class="eyebrow">مدينة الأندلس</p>
-            <h1>Local service <em>in مدينة الأندلس</em></h1>
-            <p class="lede">solmint helps homes and businesses in مدينة الأندلس with local services. Call or email to ask about availability and request a quote.</p>
-            <div class="hero-actions">
-              
-              
-              <a class="btn btn-ghost" href="mailto:thomacyshody@gmail.com">Send an email</a>
-              
-            </div>
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Local services in مدينة الأندلس</p>
+          <h1>Local help, done properly.</h1>
+          <p class="tagline">A neighborhood business that answers questions, shows up on time, and stands behind the work.</p>
+          <div class="actions">
             
-            <p class="hero-note">Serving مدينة الأندلس and surrounding communities.</p>
+            <a class="btn btn-quiet" href="mailto:thomacyshody@gmail.com">Send an email</a>
+          </div>
+          <p class="hero-note">Serving مدينة الأندلس and nearby communities.</p>
+        </div>
+        <aside class="contact-plate" aria-label="Contact summary">
+          <span class="plate-mark" aria-hidden="true">S</span>
+          <div class="plate-top"><span>Local business</span><span>مدينة الأندلس</span></div>
+          <div class="plate-bottom">
+            <p class="plate-label">Call or write</p>
+            
+            <a href="mailto:thomacyshody@gmail.com">thomacyshody@gmail.com</a>
             
           </div>
-          <aside class="visual" aria-label="Contact summary">
-            <div class="visual-top">
-              <div>
-                <div class="visual-label">Quick contact</div>
-                <div class="visual-title">solmint</div>
-              </div>
-              <span class="visual-badge">مدينة الأندلس</span>
-            </div>
-            <ul class="visual-list">
-              
-              
-              <li><span>Service area</span><span>مدينة الأندلس</span></li>
-              
-              
-              <li><span>Email</span><span>thomacyshody@gmail.com</span></li>
-              
-              <li><span>Quotes</span><span>Call or email</span></li>
-            </ul>
-          </aside>
-        </div>
-        <div class="facts">
-          <div class="fact"><strong>Locally focused</strong><span>Based in and serving مدينة الأندلس</span></div>
-          <div class="fact"><strong>Direct contact</strong><span>Talk to the business, not a call center</span></div>
-          <div class="fact"><strong>Straightforward quotes</strong><span>Clear next steps before work begins</span></div>
-        </div>
+        </aside>
+      </div>
+      <div class="wrap promises">
+        <div class="promise"><strong>Local and accountable</strong><span>Based in مدينة الأندلس and known by the people we serve.</span></div>
+        <div class="promise"><strong>Straight answers</strong><span>A real person who explains the options without jargon.</span></div>
+        <div class="promise"><strong>Clear next steps</strong><span>Scope, timing, and cost understood before anything begins.</span></div>
       </div>
     </section>
 
-    <section id="services" class="section-alt">
+    <section id="services" class="services">
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <p class="kicker">What we do</p>
-            <h2>Local help, clearly explained.</h2>
-          </div>
-          <p>A simple set of services with clear next steps and no pressure.</p>
+          <div><p class="kicker">Services</p><h2></h2></div>
+          <p>Focused help for مدينة الأندلس customers. Every job starts with a clear conversation and a straightforward quote.</p>
         </div>
-        <div class="service-grid">
+        <div class="service-index">
           
-          <article class="service">
-            <span class="service-num">01</span>
+          <article class="service-row">
             <h3>Personal consultations</h3>
             <p>Talk through what you need and find the right option.</p>
           </article>
           
-          <article class="service">
-            <span class="service-num">02</span>
+          <article class="service-row">
             <h3>Service &amp; support</h3>
             <p>Friendly, local help with clear next steps.</p>
           </article>
           
-          <article class="service">
-            <span class="service-num">03</span>
+          <article class="service-row">
             <h3>Custom projects</h3>
             <p>Tailored work planned around your property or business.</p>
           </article>
           
-          <article class="service">
-            <span class="service-num">04</span>
+          <article class="service-row">
             <h3>Get in touch</h3>
             <p>Call or email to ask questions and request a quote.</p>
           </article>
@@ -414,15 +321,12 @@
       </div>
     </section>
 
-    <section id="about">
-      <div class="wrap split">
-        <div>
-          <p class="kicker">About solmint</p>
-          <h2>Local service, made simple.</h2>
-        </div>
-        <div class="split-body">
-          <p>solmint is a local business serving مدينة الأندلس.</p>
-          <p>Reach out to learn more about what&#39;s available, request a quote, or ask a question.</p>
+    <section id="about" class="story">
+      <div class="wrap story-grid">
+        <div><p class="kicker">About solmint</p><h2>Small enough to care. Skilled enough to deliver.</h2></div>
+        <div class="story-copy">
+          <p>solmint is a local local services business based in مدينة الأندلس.</p>
+          <p>No call centers or runaround, just direct answers from the people doing the work. Tell us what you need and we will map out a clear next step.</p>
           <ul class="checks">
             <li>Reach a real person by phone or email</li>
             <li>Clear scope and pricing before work starts</li>
@@ -432,54 +336,41 @@
       </div>
     </section>
 
-    <section>
+    <section class="cta">
       <div class="wrap">
         <div class="cta-band">
-          <div>
-            <h2>Have something in mind?</h2>
-            <p>Tell solmint what you need and get a clear next step. No pressure, no jargon.</p>
-          </div>
+          <div><h2>Have something in mind?</h2><p>Send a few details or call. We will tell you what is possible and what it takes.</p></div>
           <div class="cta-actions">
             
-            
-            <a class="btn btn-outline-light" href="mailto:thomacyshody@gmail.com">Email solmint</a>
-            
+            <a class="btn btn-outline" href="mailto:thomacyshody@gmail.com">Email solmint</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section-alt">
+    <section id="contact" class="contact">
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <p class="kicker">Get in touch</p>
-            <h2>Ready to talk about your project?</h2>
-          </div>
+          <div><p class="kicker">Contact</p><h2>Ready when you are.</h2></div>
           <p>Reach out with a few details and solmint will let you know the next steps.</p>
         </div>
         <div class="contact-grid">
-          <div class="contact-card">
-            <h3>Contact details</h3>
-            
+          <div>
             
             <div class="contact-row"><span>Email</span><a href="mailto:thomacyshody@gmail.com">thomacyshody@gmail.com</a></div>
-            
-            
             <div class="contact-row"><span>Address</span><strong>٥شارع عيد مساك</strong></div>
             
-            
           </div>
-          <div class="contact-card">
+          <div class="contact-aside">
             <h3>What to expect</h3>
             <ul class="checks">
               <li>A quick conversation about what you need</li>
               <li>A clear quote and timeline</li>
               <li>No pressure and no obligation</li>
             </ul>
-            
-            <p style="margin:24px 0 0"><a class="btn btn-primary" href="mailto:thomacyshody@gmail.com">Send an email</a></p>
-            
+            <div class="actions">
+              <a class="btn btn-primary" href="mailto:thomacyshody@gmail.com">Send an email</a>
+            </div>
           </div>
         </div>
       </div>
